@@ -137,6 +137,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 </style>
 <link rel="stylesheet" href="./dolphin-brand.css?v=deep-current-v1" data-dolphin-brand>
 <script src="./dolphin-brand.js?v=deep-current-v1" defer></script>
+<script src="./dolphin-lounge-menu-photos.js?v=menu-photos-v1" defer></script>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-gold-500 selection:text-black relative z-0">
 
@@ -777,6 +778,7 @@ const LOUNGE_ITEMS = [
   {id:'l-m-6',category_id:'cat-coffee',name:{VI:'Cà Phê Muối',EN:'The Salt Coffee',ZH:'盐咖啡',KO:'소금 커피'}},
   {id:'l-m-7',category_id:'cat-coffee',name:{VI:'Cà Phê Việt Nam',EN:'Vietnamese Coffee',ZH:'越南咖啡',KO:'베트남 커피'}},
   {id:'l-m-8',category_id:'cat-coffee',name:{VI:'Hot Chocolate',EN:'Hot Chocolate',ZH:'热巧克力',KO:'핫 초콜릿'}},
+  {id:'l-m-24',category_id:'cat-coffee',name:{VI:'Cà phê ủ lạnh',EN:'Coldbrew',ZH:'Coldbrew',KO:'Coldbrew'}},
   {id:'l-m-13',category_id:'cat-tea',name:{VI:'Trà Anh Quốc',EN:'English Breakfast',ZH:'英式早餐茶',KO:'잉글리시 티'}},
   {id:'l-m-14',category_id:'cat-tea',name:{VI:'Trà Nhài',EN:'Jasmine Tea',ZH:'茉莉花茶',KO:'자스민 차'}},
   {id:'l-m-15',category_id:'cat-tea',name:{VI:'Trà Bá Tước',EN:'Earl Grey Tea',ZH:'伯爵茶',KO:'얼그레이'}},
@@ -2231,7 +2233,7 @@ window.renderCustomer = function(){
         <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-gold-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
         <div class="pr-1 break-words w-full mb-6">
           <h3 class="text-white font-bold text-[16px] sm:text-[17px] leading-snug drop-shadow-md group-hover:text-gold-400 transition-colors">${nm}</h3>
-          ${state.currentLanguage!=='EN' ? `<span class="text-[11px] text-teal-300 block mt-1.5 font-medium opacity-80">${item.name['EN']}</span>` : ''}
+          ${state.currentLanguage!=='EN' && nm!==item.name['EN'] ? `<span class="text-[11px] text-teal-300 block mt-1.5 font-medium opacity-80">${item.name['EN']}</span>` : ''}
         </div>
         <div class="flex justify-end items-end w-full mt-auto">
           <div class="shrink-0 z-10">
