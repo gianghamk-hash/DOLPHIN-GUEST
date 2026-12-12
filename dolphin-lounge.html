@@ -305,17 +305,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
           <p class="text-[9px] text-teal-300 uppercase font-bold tracking-[0.3em] mb-4">Premium Lounge</p>
           <h2 id="welcome-title" class="font-black text-white uppercase tracking-widest text-sm md:text-base leading-relaxed">VUI LÒNG THIẾT LẬP BÀN<br><span class="text-[11px] md:text-xs text-gold-400 font-medium normal-case mt-1.5 block opacity-90">Xin chọn ngôn ngữ và số bàn để tiếp tục</span></h2>
         </div>
-        <div class="mb-6 relative z-10">
-          <span id="welcome-step-1" class="block text-xs font-black text-teal-400 mb-3 uppercase tracking-wider flex items-center gap-2"><span class="w-4 h-px bg-teal-600"></span>1. SELECT LANGUAGE:<span class="flex-1 h-px bg-teal-800/50"></span></span>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div><input type="radio" name="lang" id="w-lang-EN" value="EN" class="hidden lang-radio" onchange="checkWelcomeForm()"><label for="w-lang-EN" class="block text-center py-3.5 rounded-xl border border-teal-700/50 bg-teal-900/40 text-teal-100 text-sm font-bold cursor-pointer transition-all hover:bg-teal-800/50">🇺🇸 English</label></div>
-            <div><input type="radio" name="lang" id="w-lang-VI" value="VI" class="hidden lang-radio" onchange="checkWelcomeForm()"><label for="w-lang-VI" class="block text-center py-3.5 rounded-xl border border-teal-700/50 bg-teal-900/40 text-teal-100 text-sm font-bold cursor-pointer transition-all hover:bg-teal-800/50">🇻🇳 Tiếng Việt</label></div>
-            <div><input type="radio" name="lang" id="w-lang-ZH" value="ZH" class="hidden lang-radio" onchange="checkWelcomeForm()"><label for="w-lang-ZH" class="block text-center py-3.5 rounded-xl border border-teal-700/50 bg-teal-900/40 text-teal-100 text-sm font-bold cursor-pointer transition-all hover:bg-teal-800/50">🇨🇳 中文</label></div>
-            <div><input type="radio" name="lang" id="w-lang-KO" value="KO" class="hidden lang-radio" onchange="checkWelcomeForm()"><label for="w-lang-KO" class="block text-center py-3.5 rounded-xl border border-teal-700/50 bg-teal-900/40 text-teal-100 text-sm font-bold cursor-pointer transition-all hover:bg-teal-800/50">🇰🇷 한국어</label></div>
-          </div>
-        </div>
         <div class="mb-8 relative z-10">
-          <span id="welcome-step-2" class="block text-xs font-black text-teal-400 mb-3 uppercase tracking-wider flex items-center gap-2"><span class="w-4 h-px bg-teal-600"></span>2. SELECT TABLE:<span class="flex-1 h-px bg-teal-800/50"></span></span>
+          <span id="welcome-step-2" class="block text-xs font-black text-teal-400 mb-3 uppercase tracking-wider flex items-center gap-2"><span class="w-4 h-px bg-teal-600"></span>CHỌN BÀN CỦA BẠN:<span class="flex-1 h-px bg-teal-800/50"></span></span>
           <div class="h-[200px] overflow-y-auto pr-3 custom-scrollbar bg-teal-950/30 rounded-2xl p-4 border border-teal-800/30">
             <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2.5" id="welcome-tables-lounge"></div>
           </div>
@@ -562,7 +553,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   <div class="glass-card border border-teal-700/50 w-full max-w-sm rounded-[2rem] overflow-hidden p-6 shadow-2xl relative text-center">
     <button onclick="document.getElementById('modal-hot-cold').classList.add('hidden')" class="absolute top-4 right-4 text-teal-400 hover:text-white p-2 text-lg">✕</button>
     <h3 id="hot-cold-title" class="font-black text-white text-base mb-2 mt-2 drop-shadow-md">Item</h3>
-    <p class="text-xs text-teal-300 mb-6 uppercase tracking-widest font-bold">CHỌN LOẠI</p>
+    <p id="lbl-hot-cold-sub" class="text-xs text-teal-300 mb-6 uppercase tracking-widest font-bold">CHỌN LOẠI</p>
     <div class="flex gap-4 justify-center mb-6">
       <button onclick="confirmHotColdSelection('HOT')" class="w-32 bg-gradient-to-br from-red-500 to-red-700 text-white font-black py-4 rounded-2xl flex flex-col items-center gap-2 shadow-lg border border-red-400/50 group"><span class="text-2xl group-hover:scale-110 transition-transform">♨️</span><span class="text-xs tracking-wider uppercase" id="lbl-btn-hot">HOT</span></button>
       <button onclick="confirmHotColdSelection('COLD')" class="w-32 bg-gradient-to-br from-blue-400 to-blue-600 text-white font-black py-4 rounded-2xl flex flex-col items-center gap-2 shadow-lg border border-blue-300/50 group"><span class="text-2xl group-hover:scale-110 transition-transform">❄️</span><span class="text-xs tracking-wider uppercase" id="lbl-btn-cold">COLD</span></button>
@@ -748,54 +739,98 @@ window.getVNTime = function() {
 const TABLES_LOUNGE = Array.from({length:20},(_,i)=>`LOUNGE ${i+1}`);
 const ADMIN_PIN="8888", RECEPTION_PIN="1111", MANAGER_PIN="451994";
 
+const SUPPORTED_LANGS = ['VI','EN','ZH','KO','JA'];
+
 const WELCOME_TRANS = {
-  VI:{title:'VUI LÒNG THIẾT LẬP BÀN',sub:'Xin chọn ngôn ngữ và số bàn để tiếp tục',step1:'1. CHỌN NGÔN NGỮ:',step2:'2. CHỌN BÀN CỦA BẠN:',btn:'TIẾP TỤC ➔'},
-  EN:{title:'PLEASE SETUP YOUR TABLE',sub:'Select your language and table to continue',step1:'1. SELECT LANGUAGE:',step2:'2. SELECT YOUR TABLE:',btn:'CONTINUE ➔'},
-  ZH:{title:'请设置您的桌号',sub:'请选择您的语言和桌号以继续',step1:'1. 选择语言:',step2:'2. 选择桌号:',btn:'继续 ➔'},
-  KO:{title:'테이블을 설정해주세요',sub:'계속하려면 언어와 테이블 번호를 선택하세요',step1:'1. 언어 선택:',step2:'2. 테이블 선택:',btn:'계속하다 ➔'}
+  VI:{title:'VUI LÒNG THIẾT LẬP BÀN',sub:'Xin chọn số bàn để tiếp tục',step2:'CHỌN BÀN CỦA BẠN:',btn:'TIẾP TỤC ➔'},
+  EN:{title:'PLEASE SETUP YOUR TABLE',sub:'Select your table to continue',step2:'SELECT YOUR TABLE:',btn:'CONTINUE ➔'},
+  ZH:{title:'请设置您的桌号',sub:'请选择您的桌号以继续',step2:'选择桌号:',btn:'继续 ➔'},
+  KO:{title:'테이블을 설정해주세요',sub:'계속하려면 테이블 번호를 선택하세요',step2:'테이블 선택:',btn:'계속하기 ➔'},
+  JA:{title:'テーブルを設定してください',sub:'続けるにはテーブル番号を選択してください',step2:'テーブルを選択:',btn:'続ける ➔'}
 };
 
 const TRANSLATIONS = {
-  VI:{tableLabel:'BÀN CỦA BẠN',callStaffBtn:'Gọi phục vụ',historyBtn:'Xem & Gửi',allCategory:'Tất cả',selectedItems:'{count} món ăn sẵn sàng',notesPlaceholder:'Lưu ý gửi nhân viên',clearCartBtn:'Xóa giỏ',sendToKitchenBtn:'Gửi yêu cầu',activeOrdersTitle:'ĐƠN ĐANG XỬ LÝ',cartTitle:'GIỎ HÀNG',confirmOrderTitle:'XÁC NHẬN GỌI MÓN',sending:'Đang gửi...',toastOrderSuccess:'Đã gửi yêu cầu thành công!',toastWait:'Vui lòng đợi {min}p {sec}s!',toastSetupSuccess:'Khởi tạo bàn thành công!',toastCallStaff:'Đã phát chuông lúc {time}!',toastStaffComing:'Phục vụ đang tới...',toastMaxDrink:'Vượt định mức {pax} Đồ uống!',toastMaxPastry:'Vượt định mức {pax} Bánh ngọt!',toastNoPax:'Bàn chưa có Pax. Liên hệ lễ tân!',statusPending:'⏳ Đang chờ',statusPreparing:'🔥 Đang pha',statusCancelled:'Đã hủy',changeTableBtn:'Đổi Bàn',pwdTitle:'TABLE SECURITY',pwdDesc:'Enter Password to view Menu.',pwdPlaceholder:'Enter table code...',pwdError:'Invalid code!',pwdBtn:'Access',comboTitle:'COMBO:',comboUsageTitle:'ĐÃ GỌI:',comboInfoMax:'{pax} Pax (Max: {pax} Đồ uống & {pax} Bánh)',usageInfo:'Uống: {drinks}/{pax} | Bánh: {pastries}/{pax}',paxWarningTitle:'BÀN CHƯA KÍCH HOẠT!',paxWarningMsg:'Liên hệ Lễ tân để kích hoạt Pax.',ktourWarningTitle:'🔒 BÀN RESERVED (KTOUR)',ktourWarningMsg:'Bàn đã đánh dấu KTOUR, không thể order.',toastKtourLocked:'Bàn Reserved (KTOUR). Không thể order!'},
-  EN:{tableLabel:'YOUR TABLE',callStaffBtn:'Call staff',historyBtn:'View & Send',allCategory:'All',selectedItems:'{count} items ready',notesPlaceholder:'Notes',clearCartBtn:'Clear Cart',sendToKitchenBtn:'Send Request',activeOrdersTitle:'PROCESSING',cartTitle:'CART',confirmOrderTitle:'CONFIRM ORDER',sending:'Sending...',toastOrderSuccess:'Request sent!',toastWait:'Wait {min}m {sec}s!',toastSetupSuccess:'Table setup!',toastCallStaff:'Staff called at {time}!',toastStaffComing:'Staff coming...',toastMaxDrink:'Exceeded {pax} Beverages!',toastMaxPastry:'Exceeded {pax} Pastries!',toastNoPax:'Pax not set. Contact reception!',statusPending:'⏳ Pending',statusPreparing:'🔥 Preparing',statusCancelled:'Cancelled',changeTableBtn:'Change Table',pwdTitle:'TABLE SECURITY',pwdDesc:'Enter Password to view Menu.',pwdPlaceholder:'Enter table code...',pwdError:'Invalid code!',pwdBtn:'Access',comboTitle:'COMBO:',comboUsageTitle:'ORDERED:',comboInfoMax:'{pax} Pax (Max: {pax} Drinks & {pax} Pastries)',usageInfo:'Drinks: {drinks}/{pax} | Pastries: {pastries}/{pax}',paxWarningTitle:'TABLE NOT ACTIVATED!',paxWarningMsg:'Contact Reception to activate Pax.',ktourWarningTitle:'🔒 TABLE RESERVED (KTOUR)',ktourWarningMsg:'Table marked KTOUR, ordering disabled.',toastKtourLocked:'Table reserved (KTOUR)!'},
-  ZH:{tableLabel:'您的桌号',callStaffBtn:'呼叫服务',historyBtn:'查看并发送',allCategory:'全部',selectedItems:'{count} 份准备好',notesPlaceholder:'备注',clearCartBtn:'清空',sendToKitchenBtn:'发送',activeOrdersTitle:'处理中',cartTitle:'购物车',confirmOrderTitle:'确认订单',sending:'发送中...',toastOrderSuccess:'已发送！',toastWait:'等待 {min}分 {sec}秒！',toastSetupSuccess:'桌号设置成功！',toastCallStaff:'已在 {time} 呼叫！',toastStaffComing:'服务员马上到...',toastMaxDrink:'超出 {pax} 饮料限制！',toastMaxPastry:'超出 {pax} 糕点限制！',toastNoPax:'尚未设置人数，请联系前台！',statusPending:'⏳ 等待',statusPreparing:'🔥 准备中',statusCancelled:'已取消',changeTableBtn:'换桌',pwdTitle:'桌号验证',pwdDesc:'请输入密码。',pwdPlaceholder:'输入桌号...',pwdError:'代码无效！',pwdBtn:'访问',comboTitle:'套餐：',comboUsageTitle:'已点：',comboInfoMax:'{pax} 人 (最多 {pax} 饮料 & {pax} 糕点)',usageInfo:'饮料: {drinks}/{pax} | 糕点: {pastries}/{pax}',paxWarningTitle:'未激活！',paxWarningMsg:'请联系前台。',ktourWarningTitle:'🔒 已预留 (KTOUR)',ktourWarningMsg:'无法自行点餐。',toastKtourLocked:'已预留 (KTOUR)！'},
-  KO:{tableLabel:'테이블',callStaffBtn:'직원 호출',historyBtn:'확인/전송',allCategory:'전체',selectedItems:'{count}개 준비됨',notesPlaceholder:'요청사항',clearCartBtn:'비우기',sendToKitchenBtn:'전송',activeOrdersTitle:'처리 중',cartTitle:'장바구니',confirmOrderTitle:'주문 확인',sending:'전송 중...',toastOrderSuccess:'전송되었습니다!',toastWait:'{min}분 {sec}초 대기!',toastSetupSuccess:'테이블 설정 완료!',toastCallStaff:'{time} 호출!',toastStaffComing:'직원이 가고 있습니다...',toastMaxDrink:'음료 {pax}잔 초과!',toastMaxPastry:'디저트 {pax}개 초과!',toastNoPax:'인원 미설정. 프론트 문의!',statusPending:'⏳ 대기',statusPreparing:'🔥 준비 중',statusCancelled:'취소됨',changeTableBtn:'테이블 변경',pwdTitle:'테이블 보안',pwdDesc:'비밀번호 입력.',pwdPlaceholder:'코드 입력...',pwdError:'유효하지 않음!',pwdBtn:'접속',comboTitle:'콤보:',comboUsageTitle:'주문:',comboInfoMax:'{pax} 명 (최대 음료 {pax}잔 & 디저트 {pax}개)',usageInfo:'음료: {drinks}/{pax} | 디저트: {pastries}/{pax}',paxWarningTitle:'활성화 안 됨!',paxWarningMsg:'프론트에 문의하세요.',ktourWarningTitle:'🔒 예약됨 (KTOUR)',ktourWarningMsg:'직접 주문 불가.',toastKtourLocked:'예약됨 (KTOUR)!'}
+  VI:{tableLabel:'BÀN CỦA BẠN',callStaffBtn:'Gọi phục vụ',historyBtn:'Xem & Gửi',allCategory:'Tất cả',selectedItems:'{count} món sẵn sàng',notesPlaceholder:'Lưu ý gửi nhân viên',clearCartBtn:'Xóa giỏ',sendToKitchenBtn:'Gửi yêu cầu',activeOrdersTitle:'ĐƠN ĐANG XỬ LÝ',cartTitle:'GIỎ HÀNG',confirmOrderTitle:'XÁC NHẬN GỌI MÓN',sending:'Đang gửi...',toastOrderSuccess:'Đã gửi yêu cầu thành công!',toastWait:'Vui lòng đợi {min}p {sec}s!',toastSetupSuccess:'Khởi tạo bàn thành công!',toastCallStaff:'Đã phát chuông lúc {time}!',toastStaffComing:'Phục vụ đang tới...',toastMaxDrink:'Vượt định mức {pax} Đồ uống!',toastMaxPastry:'Vượt định mức {pax} Bánh ngọt!',toastNoPax:'Bàn chưa có Pax. Liên hệ lễ tân!',statusPending:'⏳ Đang chờ',statusPreparing:'🔥 Đang pha',statusCancelled:'Đã hủy',changeTableBtn:'Đổi Bàn',pwdTitle:'BẢO MẬT BÀN',pwdDesc:'Nhập mã bàn để xem Thực đơn.',pwdPlaceholder:'Nhập mã bàn...',pwdError:'Mã bàn không hợp lệ!',pwdBtn:'Truy cập',comboTitle:'COMBO:',comboUsageTitle:'ĐÃ GỌI:',comboInfoMax:'{pax} Pax (Tối đa: {pax} Đồ uống & {pax} Bánh)',usageInfo:'Uống: {drinks}/{pax} | Bánh: {pastries}/{pax}',paxWarningTitle:'BÀN CHƯA KÍCH HOẠT!',paxWarningMsg:'Liên hệ Lễ tân để kích hoạt Pax.',ktourWarningTitle:'🔒 BÀN RESERVED (KTOUR)',ktourWarningMsg:'Bàn đã đánh dấu KTOUR, không thể order.',toastKtourLocked:'Bàn Reserved (KTOUR). Không thể order!',hotColdSub:'CHỌN LOẠI'},
+  EN:{tableLabel:'YOUR TABLE',callStaffBtn:'Call staff',historyBtn:'View & Send',allCategory:'All',selectedItems:'{count} items ready',notesPlaceholder:'Notes',clearCartBtn:'Clear Cart',sendToKitchenBtn:'Send Request',activeOrdersTitle:'PROCESSING',cartTitle:'CART',confirmOrderTitle:'CONFIRM ORDER',sending:'Sending...',toastOrderSuccess:'Request sent!',toastWait:'Wait {min}m {sec}s!',toastSetupSuccess:'Table setup!',toastCallStaff:'Staff called at {time}!',toastStaffComing:'Staff coming...',toastMaxDrink:'Exceeded {pax} Beverages!',toastMaxPastry:'Exceeded {pax} Pastries!',toastNoPax:'Pax not set. Contact reception!',statusPending:'⏳ Pending',statusPreparing:'🔥 Preparing',statusCancelled:'Cancelled',changeTableBtn:'Change Table',pwdTitle:'TABLE SECURITY',pwdDesc:'Enter Password to view Menu.',pwdPlaceholder:'Enter table code...',pwdError:'Invalid code!',pwdBtn:'Access',comboTitle:'COMBO:',comboUsageTitle:'ORDERED:',comboInfoMax:'{pax} Pax (Max: {pax} Drinks & {pax} Pastries)',usageInfo:'Drinks: {drinks}/{pax} | Pastries: {pastries}/{pax}',paxWarningTitle:'TABLE NOT ACTIVATED!',paxWarningMsg:'Contact Reception to activate Pax.',ktourWarningTitle:'🔒 TABLE RESERVED (KTOUR)',ktourWarningMsg:'Table marked KTOUR, ordering disabled.',toastKtourLocked:'Table reserved (KTOUR)!',hotColdSub:'SELECT OPTION'},
+  ZH:{tableLabel:'您的桌号',callStaffBtn:'呼叫服务',historyBtn:'查看并发送',allCategory:'全部',selectedItems:'{count} 份准备好',notesPlaceholder:'备注',clearCartBtn:'清空',sendToKitchenBtn:'发送',activeOrdersTitle:'处理中',cartTitle:'购物车',confirmOrderTitle:'确认订单',sending:'发送中...',toastOrderSuccess:'已发送！',toastWait:'等待 {min}分 {sec}秒！',toastSetupSuccess:'桌号设置成功！',toastCallStaff:'已在 {time} 呼叫！',toastStaffComing:'服务员马上到...',toastMaxDrink:'超出 {pax} 饮料限制！',toastMaxPastry:'超出 {pax} 糕点限制！',toastNoPax:'尚未设置人数，请联系前台！',statusPending:'⏳ 等待',statusPreparing:'🔥 准备中',statusCancelled:'已取消',changeTableBtn:'换桌',pwdTitle:'桌号验证',pwdDesc:'请输入密码。',pwdPlaceholder:'输入桌号...',pwdError:'代码无效！',pwdBtn:'访问',comboTitle:'套餐：',comboUsageTitle:'已点：',comboInfoMax:'{pax} 人 (最多 {pax} 饮料 & {pax} 糕点)',usageInfo:'饮料: {drinks}/{pax} | 糕点: {pastries}/{pax}',paxWarningTitle:'未激活！',paxWarningMsg:'请联系前台。',ktourWarningTitle:'🔒 已预留 (KTOUR)',ktourWarningMsg:'无法自行点餐。',toastKtourLocked:'已预留 (KTOUR)！',hotColdSub:'选择冷热'},
+  KO:{tableLabel:'테이블',callStaffBtn:'직원 호출',historyBtn:'확인/전송',allCategory:'전체',selectedItems:'{count}개 준비됨',notesPlaceholder:'요청사항',clearCartBtn:'비우기',sendToKitchenBtn:'전송',activeOrdersTitle:'처리 중',cartTitle:'장바구니',confirmOrderTitle:'주문 확인',sending:'전송 중...',toastOrderSuccess:'전송되었습니다!',toastWait:'{min}분 {sec}초 대기!',toastSetupSuccess:'테이블 설정 완료!',toastCallStaff:'{time} 호출!',toastStaffComing:'직원이 가고 있습니다...',toastMaxDrink:'음료 {pax}잔 초과!',toastMaxPastry:'디저트 {pax}개 초과!',toastNoPax:'인원 미설정. 프론트 문의!',statusPending:'⏳ 대기',statusPreparing:'🔥 준비 중',statusCancelled:'취소됨',changeTableBtn:'테이블 변경',pwdTitle:'테이블 보안',pwdDesc:'비밀번호 입력.',pwdPlaceholder:'코드 입력...',pwdError:'유효하지 않음!',pwdBtn:'접속',comboTitle:'콤보:',comboUsageTitle:'주문:',comboInfoMax:'{pax} 명 (최대 음료 {pax}잔 & 디저트 {pax}개)',usageInfo:'음료: {drinks}/{pax} | 디저트: {pastries}/{pax}',paxWarningTitle:'활성화 안 됨!',paxWarningMsg:'프론트에 문의하세요.',ktourWarningTitle:'🔒 예약됨 (KTOUR)',ktourWarningMsg:'직접 주문 불가.',toastKtourLocked:'예약됨 (KTOUR)!',hotColdSub:'옵션 선택'},
+  JA:{tableLabel:'テーブル',callStaffBtn:'スタッフ呼出',historyBtn:'確認・送信',allCategory:'すべて',selectedItems:'{count}品 準備完了',notesPlaceholder:'ご要望・メモ',clearCartBtn:'クリア',sendToKitchenBtn:'注文を送信',activeOrdersTitle:'準備中',cartTitle:'カート',confirmOrderTitle:'注文確認',sending:'送信中...',toastOrderSuccess:'注文を送信しました！',toastWait:'あと {min}分 {sec}秒 お待ちください！',toastSetupSuccess:'テーブルを設定しました！',toastCallStaff:'{time} にスタッフを呼び出しました！',toastStaffComing:'スタッフが向かっています...',toastMaxDrink:'ドリンク上限（{pax}杯）を超えています！',toastMaxPastry:'スイーツ上限（{pax}個）を超えています！',toastNoPax:'人数が未設定です。受付にお問い合わせください！',statusPending:'⏳ 待機中',statusPreparing:'🔥 準備中',statusCancelled:'キャンセル',changeTableBtn:'テーブル変更',pwdTitle:'テーブル認証',pwdDesc:'メニューを見るにはテーブルコードを入力してください。',pwdPlaceholder:'テーブルコードを入力...',pwdError:'コードが無効です！',pwdBtn:'アクセス',comboTitle:'コンボ:',comboUsageTitle:'注文済み:',comboInfoMax:'{pax}名様（最大：ドリンク{pax}杯＆スイーツ{pax}個）',usageInfo:'ドリンク: {drinks}/{pax} | スイーツ: {pastries}/{pax}',paxWarningTitle:'テーブル未有効化！',paxWarningMsg:'人数（Pax）を有効化するため受付までお問い合わせください。',ktourWarningTitle:'🔒 予約済み (KTOUR)',ktourWarningMsg:'KTOUR予約テーブルのため、セルフ注文はご利用いただけません。',toastKtourLocked:'予約済みテーブル (KTOUR) です！',hotColdSub:'タイプを選択'}
 };
 
 const LOUNGE_CATEGORIES = [
-  {id:'cat-coffee',name:{VI:'☕ Cà Phê & Socola',EN:'☕ Coffee & Chocolate',ZH:'☕ 咖啡与巧克力',KO:'☕ 커피 & 초콜릿'}},
-  {id:'cat-tea',name:{VI:'🍵 Trà & Matcha',EN:'🍵 Tea & Matcha',ZH:'🍵 茶与抹茶',KO:'🍵 티 & 말차'}},
-  {id:'cat-juice',name:{VI:'🍹 Nước Ép',EN:'🍹 Fresh Juice',ZH:'🍹 果汁',KO:'🍹 주스'}},
-  {id:'cat-pastry',name:{VI:'🍰 Bánh Ngọt',EN:'🍰 Sweet Pastry',ZH:'🍰 甜点',KO:'🍰 디저트'}}
+  {id:'cat-coffee',name:{VI:'☕ Cà Phê & Socola',EN:'☕ Coffee & Chocolate',ZH:'☕ 咖啡与巧克力',KO:'☕ 커피 & 초콜릿',JA:'☕ コーヒー＆チョコレート'}},
+  {id:'cat-tea',name:{VI:'🍵 Trà & Matcha',EN:'🍵 Tea & Matcha',ZH:'🍵 茶与抹茶',KO:'🍵 티 & 말차',JA:'🍵 ティー＆抹茶'}},
+  {id:'cat-juice',name:{VI:'🍹 Nước Ép',EN:'🍹 Fresh Juice',ZH:'🍹 果汁',KO:'🍹 주스',JA:'🍹 フレッシュジュース'}},
+  {id:'cat-pastry',name:{VI:'🍰 Bánh Ngọt',EN:'🍰 Sweet Pastry',ZH:'🍰 甜点',KO:'🍰 디저트',JA:'🍰 スイーツ'}}
 ];
 
 const LOUNGE_ITEMS = [
-  {id:'l-m-1',category_id:'cat-coffee',name:{VI:'Americano',EN:'Americano',ZH:'美式',KO:'아메리카노'}},
-  {id:'l-m-2',category_id:'cat-coffee',name:{VI:'Cappuccino',EN:'Cappuccino',ZH:'卡布奇诺',KO:'카푸치노'}},
-  {id:'l-m-3',category_id:'cat-coffee',name:{VI:'Latte',EN:'Latte',ZH:'拿铁',KO:'라떼'}},
-  {id:'l-m-4',category_id:'cat-coffee',name:{VI:'Single Espresso',EN:'Single Espresso',ZH:'单浓缩',KO:'싱글 에스프레소'}},
-  {id:'l-m-5',category_id:'cat-coffee',name:{VI:'Double Espresso',EN:'Double Espresso',ZH:'双浓缩',KO:'더블 에스프레소'}},
-  {id:'l-m-6',category_id:'cat-coffee',name:{VI:'Cà Phê Muối',EN:'The Salt Coffee',ZH:'盐咖啡',KO:'소금 커피'}},
-  {id:'l-m-7',category_id:'cat-coffee',name:{VI:'Cà Phê Việt Nam',EN:'Vietnamese Coffee',ZH:'越南咖啡',KO:'베트남 커피'}},
-  {id:'l-m-8',category_id:'cat-coffee',name:{VI:'Hot Chocolate',EN:'Hot Chocolate',ZH:'热巧克力',KO:'핫 초콜릿'}},
-  {id:'l-m-24',category_id:'cat-coffee',name:{VI:'Cà phê ủ lạnh',EN:'Coldbrew',ZH:'Coldbrew',KO:'Coldbrew'}},
-  {id:'l-m-13',category_id:'cat-tea',name:{VI:'Trà Anh Quốc',EN:'English Breakfast',ZH:'英式早餐茶',KO:'잉글리시 티'}},
-  {id:'l-m-14',category_id:'cat-tea',name:{VI:'Trà Nhài',EN:'Jasmine Tea',ZH:'茉莉花茶',KO:'자스민 차'}},
-  {id:'l-m-15',category_id:'cat-tea',name:{VI:'Trà Bá Tước',EN:'Earl Grey Tea',ZH:'伯爵茶',KO:'얼그레이'}},
-  {id:'l-m-16',category_id:'cat-tea',name:{VI:'Trà Bạc Hà',EN:'Peppermint Tea',ZH:'薄荷茶',KO:'페퍼민트'}},
-  {id:'l-m-17',category_id:'cat-tea',name:{VI:'Trà Xanh Việt Nam',EN:'Vietnamese Green Tea',ZH:'越南绿茶',KO:'베트남 녹차'}},
-  {id:'l-m-18',category_id:'cat-tea',name:{VI:'Matcha Sữa',EN:'Matcha Latte',ZH:'抹茶拿铁',KO:'말차 라떼'}},
-  {id:'l-m-19',category_id:'cat-tea',name:{VI:'Matcha Sữa Hạt',EN:'Matcha Nut Milk',ZH:'坚果奶抹茶',KO:'말차 넛 밀크'}},
-  {id:'l-m-9',category_id:'cat-juice',name:{VI:'Nước Ép Cam',EN:'Orange Juice',ZH:'橙汁',KO:'오렌지 주스'}},
-  {id:'l-m-10',category_id:'cat-juice',name:{VI:'Nước Chanh Dây',EN:'Passion Juice',ZH:'百香果汁',KO:'패션프루트'}},
-  {id:'l-m-11',category_id:'cat-juice',name:{VI:'Nước Ép Dứa',EN:'Pineapple Juice',ZH:'菠萝汁',KO:'파인애플'}},
-  {id:'l-m-12',category_id:'cat-juice',name:{VI:'Nước Ép Dưa Hấu',EN:'Watermelon Juice',ZH:'西瓜汁',KO:'수박 주스'}},
-  {id:'l-m-22',category_id:'cat-pastry',name:{VI:'Bánh Kem Trà Xanh',EN:'Green Tea Cream Cake',ZH:'绿茶蛋糕',KO:'녹차 케이크'}},
-  {id:'l-m-23',category_id:'cat-pastry',name:{VI:'Bánh Kem Việt Quất',EN:'Blueberry Cream Cake',ZH:'蓝莓蛋糕',KO:'블루베리 케이크'}}
+  {id:'l-m-1',category_id:'cat-coffee',name:{VI:'Americano',EN:'Americano',ZH:'美式',KO:'아메리카노',JA:'アメリカーノ'}},
+  {id:'l-m-2',category_id:'cat-coffee',name:{VI:'Cappuccino',EN:'Cappuccino',ZH:'卡布奇诺',KO:'카푸치노',JA:'カプチーノ'}},
+  {id:'l-m-3',category_id:'cat-coffee',name:{VI:'Latte',EN:'Latte',ZH:'拿铁',KO:'라떼',JA:'カフェラテ'}},
+  {id:'l-m-4',category_id:'cat-coffee',name:{VI:'Single Espresso',EN:'Single Espresso',ZH:'单浓缩',KO:'싱글 에스프레소',JA:'シングルエスプレッソ'}},
+  {id:'l-m-5',category_id:'cat-coffee',name:{VI:'Double Espresso',EN:'Double Espresso',ZH:'双浓缩',KO:'더블 에스프레소',JA:'ダブルエスプレッソ'}},
+  {id:'l-m-6',category_id:'cat-coffee',name:{VI:'Cà Phê Muối',EN:'The Salt Coffee',ZH:'盐咖啡',KO:'소금 커피',JA:'ソルトコーヒー'}},
+  {id:'l-m-7',category_id:'cat-coffee',name:{VI:'Cà Phê Việt Nam',EN:'Vietnamese Coffee',ZH:'越南咖啡',KO:'베트남 커피',JA:'ベトナムコーヒー'}},
+  {id:'l-m-8',category_id:'cat-coffee',name:{VI:'Hot Chocolate',EN:'Hot Chocolate',ZH:'热巧克力',KO:'핫 초콜릿',JA:'ホットチョコレート'}},
+  {id:'l-m-24',category_id:'cat-coffee',name:{VI:'Cà phê ủ lạnh',EN:'Coldbrew',ZH:'冷萃咖啡',KO:'콜드브루',JA:'コールドブリュー'}},
+  {id:'l-m-13',category_id:'cat-tea',name:{VI:'Trà Anh Quốc',EN:'English Breakfast',ZH:'英式早餐茶',KO:'잉글리시 티',JA:'イングリッシュブレックファスト'}},
+  {id:'l-m-14',category_id:'cat-tea',name:{VI:'Trà Nhài',EN:'Jasmine Tea',ZH:'茉莉花茶',KO:'자스민 차',JA:'ジャスミンティー'}},
+  {id:'l-m-15',category_id:'cat-tea',name:{VI:'Trà Bá Tước',EN:'Earl Grey Tea',ZH:'伯爵茶',KO:'얼그레이',JA:'アールグレイティー'}},
+  {id:'l-m-16',category_id:'cat-tea',name:{VI:'Trà Bạc Hà',EN:'Peppermint Tea',ZH:'薄荷茶',KO:'페퍼민트',JA:'ペパーミントティー'}},
+  {id:'l-m-17',category_id:'cat-tea',name:{VI:'Trà Xanh Việt Nam',EN:'Vietnamese Green Tea',ZH:'越南绿茶',KO:'베트남 녹차',JA:'ベトナム緑茶'}},
+  {id:'l-m-18',category_id:'cat-tea',name:{VI:'Matcha Sữa',EN:'Matcha Latte',ZH:'抹茶拿铁',KO:'말차 라떼',JA:'抹茶ラテ'}},
+  {id:'l-m-19',category_id:'cat-tea',name:{VI:'Matcha Sữa Hạt',EN:'Matcha Nut Milk',ZH:'坚果奶抹茶',KO:'말차 넛 밀크',JA:'抹茶ナッツミルク'}},
+  {id:'l-m-9',category_id:'cat-juice',name:{VI:'Nước Ép Cam',EN:'Orange Juice',ZH:'橙汁',KO:'오렌지 주스',JA:'オレンジジュース'}},
+  {id:'l-m-10',category_id:'cat-juice',name:{VI:'Nước Chanh Dây',EN:'Passion Juice',ZH:'百香果汁',KO:'패션프루트',JA:'パッションフルーツジュース'}},
+  {id:'l-m-11',category_id:'cat-juice',name:{VI:'Nước Ép Dứa',EN:'Pineapple Juice',ZH:'菠萝汁',KO:'파인애플',JA:'パイナップルジュース'}},
+  {id:'l-m-12',category_id:'cat-juice',name:{VI:'Nước Ép Dưa Hấu',EN:'Watermelon Juice',ZH:'西瓜汁',KO:'수박 주스',JA:'スイカジュース'}},
+  {id:'l-m-22',category_id:'cat-pastry',name:{VI:'Bánh Kem Trà Xanh',EN:'Green Tea Cream Cake',ZH:'绿茶蛋糕',KO:'녹차 케이크',JA:'抹茶クリームケーキ'}},
+  {id:'l-m-23',category_id:'cat-pastry',name:{VI:'Bánh Kem Việt Quất',EN:'Blueberry Cream Cake',ZH:'蓝莓蛋糕',KO:'블루베리 케이크',JA:'ブルーベリークリームケーキ'}}
 ];
 
 const HOT_COLD_REQUIRED = ['l-m-1','l-m-2','l-m-3','l-m-7','l-m-8','l-m-13','l-m-14','l-m-15','l-m-16','l-m-17','l-m-18','l-m-19'];
-const HOT_COLD_TRANS = {HOT:{VI:'Nóng',EN:'Hot',ZH:'热',KO:'따뜻한'},COLD:{VI:'Lạnh',EN:'Cold',ZH:'冷',KO:'차가운'}};
+const HOT_COLD_TRANS = {HOT:{VI:'Nóng',EN:'Hot',ZH:'热',KO:'따뜻한',JA:'ホット'},COLD:{VI:'Lạnh',EN:'Cold',ZH:'冷',KO:'차가운',JA:'アイス'}};
+
+function getSharedLang(){
+  try {
+    const q = (new URLSearchParams(location.search).get('lang') || '').trim().toUpperCase();
+    if (SUPPORTED_LANGS.includes(q)) return q;
+  } catch(e){}
+  try {
+    const s = (localStorage.getItem('dolphinGuestLang') || '').trim().toUpperCase();
+    if (SUPPORTED_LANGS.includes(s)) return s;
+  } catch(e){}
+  return 'VI';
+}
+function applyWelcomeLanguage(lang){
+  const l = SUPPORTED_LANGS.includes(lang) ? lang : 'VI';
+  const wt = WELCOME_TRANS[l] || WELCOME_TRANS['EN'];
+  document.documentElement.lang = l.toLowerCase();
+  const titleEl = document.getElementById('welcome-title');
+  if (titleEl) titleEl.innerHTML = `${wt.title}<br><span class="text-[11px] md:text-xs text-gold-400 font-medium normal-case mt-1.5 block opacity-90">${wt.sub}</span>`;
+  const step2El = document.getElementById('welcome-step-2');
+  if (step2El) step2El.innerHTML = `<span class="w-4 h-px bg-teal-600"></span>${wt.step2}<span class="flex-1 h-px bg-teal-800/50"></span>`;
+  const btn = document.getElementById('btn-start-order');
+  if (btn) btn.innerText = wt.btn;
+}
+window.applyGuestLanguage = function(lang){
+  const l = SUPPORTED_LANGS.includes((lang||'').toUpperCase()) ? lang.toUpperCase() : 'VI';
+  state.currentLanguage = l;
+  applyWelcomeLanguage(l);
+  if (state.tableSelected && state.selectedTable) {
+    sessionStorage.setItem('dolphinLoungeSetup', JSON.stringify({lang:l, table:state.selectedTable}));
+  }
+  renderAll();
+  const cm = document.getElementById('modal-cart');
+  if (cm && !cm.classList.contains('hidden')) window.renderCartModalItems();
+};
+window.addEventListener('message', (e) => {
+  if (e && e.data && e.data.type === 'DOLPHIN_SET_LANG') window.applyGuestLanguage(e.data.lang);
+});
+window.addEventListener('storage', (e) => {
+  if (e.key === 'dolphinGuestLang' && e.newValue) window.applyGuestLanguage(e.newValue);
+});
 
 const firebaseConfig = { apiKey:"AIzaSyAtBNp9WBnyIkCiVjXfUpjH2d7-9dbg-JQ", authDomain:"dolphin-f6d67.firebaseapp.com", projectId:"dolphin-f6d67" };
 let db, auth;
@@ -1417,12 +1452,17 @@ window.onload = function() {
   const makeRadios = (tables,prefix)=>tables.map(t=>`<div><input type="radio" name="table" id="w-t-${prefix}-${t.replace(' ','')}" value="${t}" class="hidden table-radio" onchange="checkWelcomeForm()"><label for="w-t-${prefix}-${t.replace(' ','')}" class="block text-center py-3 md:py-3.5 rounded-xl border border-teal-700/50 bg-teal-900/40 text-teal-100 text-[13px] font-bold cursor-pointer transition-all flex flex-col items-center justify-center min-h-[55px] hover:bg-teal-800/50"><span class="block">${t}</span></label></div>`).join('');
   document.getElementById('welcome-tables-lounge').innerHTML = makeRadios(TABLES_LOUNGE,'l');
 
+  const sharedLang = getSharedLang();
+  state.currentLanguage = sharedLang;
+  applyWelcomeLanguage(sharedLang);
+
   const saved = sessionStorage.getItem('dolphinLoungeSetup');
   if(saved){
     const p = JSON.parse(saved);
     state.selectedTable = p.table;
-    state.currentLanguage = p.lang;
+    state.currentLanguage = sharedLang;
     state.tableSelected = true;
+    sessionStorage.setItem('dolphinLoungeSetup', JSON.stringify({lang:sharedLang, table:p.table}));
   }
 
   window.startCloudConnection();
@@ -1443,17 +1483,10 @@ window.updateWelcomeLabels = function() {
 };
 
 window.checkWelcomeForm = function() {
-  const lc = document.querySelector('input[name="lang"]:checked');
   const tc = document.querySelector('input[name="table"]:checked');
   const btn = document.getElementById('btn-start-order');
-  if(lc){
-    const wt = WELCOME_TRANS[lc.value] || WELCOME_TRANS['EN'];
-    document.getElementById('welcome-title').innerHTML = `${wt.title}<br><span class="text-[11px] md:text-xs text-gold-400 font-medium normal-case mt-1.5 block opacity-90">${wt.sub}</span>`;
-    document.getElementById('welcome-step-1').innerHTML = `<span class="w-4 h-px bg-teal-600"></span>${wt.step1}<span class="flex-1 h-px bg-teal-800/50"></span>`;
-    document.getElementById('welcome-step-2').innerHTML = `<span class="w-4 h-px bg-teal-600"></span>${wt.step2}<span class="flex-1 h-px bg-teal-800/50"></span>`;
-    btn.innerText = wt.btn;
-  }
-  if(lc && tc){
+  applyWelcomeLanguage(state.currentLanguage || getSharedLang());
+  if(tc){
     btn.disabled=false;
     btn.classList.remove('opacity-50','cursor-not-allowed','bg-gradient-to-r','from-teal-800','to-teal-900','text-teal-500','border-teal-800/50');
     btn.classList.add('bg-gradient-to-r','from-gold-400','to-gold-500','text-black','shadow-[0_10px_30px_rgba(245,158,11,.4)]','hover:from-gold-300','hover:to-gold-400','active:scale-95');
@@ -1461,8 +1494,7 @@ window.checkWelcomeForm = function() {
 };
 
 window.promptCustomerPassword = function() {
-  const lc = document.querySelector('input[name="lang"]:checked');
-  const lang = lc ? lc.value : 'EN';
+  const lang = state.currentLanguage || getSharedLang();
   const t = TRANSLATIONS[lang] || TRANSLATIONS['EN'];
   document.getElementById('pwd-modal-title').innerText = t.pwdTitle;
   document.getElementById('pwd-modal-desc').innerText = t.pwdDesc;
@@ -1483,8 +1515,10 @@ window.verifyCustomerPwd = function(){
   else document.getElementById('customer-pwd-error').classList.remove('hidden');
 };
 window.completeOnboarding = function(){
-  const lang = document.querySelector('input[name="lang"]:checked').value;
-  const table = document.querySelector('input[name="table"]:checked').value;
+  const lang = state.currentLanguage || getSharedLang();
+  const tc = document.querySelector('input[name="table"]:checked');
+  if(!tc) return;
+  const table = tc.value;
   state.currentLanguage = lang; state.selectedTable = table; state.tableSelected = true;
   sessionStorage.setItem('dolphinLoungeSetup', JSON.stringify({lang,table}));
   renderAll();
@@ -1827,6 +1861,7 @@ window.handleMenuClick = function(itemId,delta){
     document.getElementById('hot-cold-qty').value = 1;
     document.getElementById('lbl-btn-hot').innerText = HOT_COLD_TRANS.HOT[state.currentLanguage] || HOT_COLD_TRANS.HOT['EN'];
     document.getElementById('lbl-btn-cold').innerText = HOT_COLD_TRANS.COLD[state.currentLanguage] || HOT_COLD_TRANS.COLD['EN'];
+  const hcSub = document.getElementById('lbl-hot-cold-sub'); if(hcSub){ const tr = TRANSLATIONS[state.currentLanguage] || TRANSLATIONS['EN']; hcSub.innerText = tr.hotColdSub || 'SELECT OPTION'; }
     document.getElementById('modal-hot-cold').classList.remove('hidden');
   } else {
     if(delta<0){

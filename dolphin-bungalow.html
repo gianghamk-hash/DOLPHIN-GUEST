@@ -240,25 +240,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <p class="text-[9px] md:text-[12px] text-teal-300 uppercase font-bold tracking-[0.35em] mb-3 md:mb-5">Bungalow</p>
 <h2 id="welcome-title" class="font-black text-white uppercase tracking-wider text-[12.5px] md:text-base">VUI LÒNG CHỌN PHÒNG<br><span class="text-[10.5px] md:text-sm text-gold-400 font-medium normal-case mt-1.5 block opacity-90">Chọn số phòng để bắt đầu gọi món</span></h2>
 </div>
-<div class="mb-4 md:mb-7 relative z-10">
-<span id="welcome-step-1" class="block text-[10.5px] md:text-xs font-black text-teal-400 mb-2.5 md:mb-3.5 uppercase tracking-wider flex items-center gap-2"><span class="w-3 md:w-5 h-px bg-teal-600"></span>1. CHỌN NGÔN NGỮ:<span class="flex-1 h-px bg-teal-800/50"></span></span>
-<div class="grid grid-cols-3 sm:grid-cols-4 gap-1.5 md:gap-3">
-<div><input type="radio" name="lang" id="w-lang-VI" value="VI" class="hidden lang-radio" onchange="checkWelcomeForm()"><label for="w-lang-VI" class="lang-choice-label block text-center rounded-lg border border-teal-700/50 bg-teal-900/40 text-teal-100 font-bold cursor-pointer">🇻🇳 VI</label></div>
-<div><input type="radio" name="lang" id="w-lang-EN" value="EN" class="hidden lang-radio" onchange="checkWelcomeForm()"><label for="w-lang-EN" class="lang-choice-label block text-center rounded-lg border border-teal-700/50 bg-teal-900/40 text-teal-100 font-bold cursor-pointer">🇺🇸 EN</label></div>
-<div><input type="radio" name="lang" id="w-lang-ZH" value="ZH" class="hidden lang-radio" onchange="checkWelcomeForm()"><label for="w-lang-ZH" class="lang-choice-label block text-center rounded-lg border border-teal-700/50 bg-teal-900/40 text-teal-100 font-bold cursor-pointer">🇨🇳 中文</label></div>
-<div><input type="radio" name="lang" id="w-lang-KO" value="KO" class="hidden lang-radio" onchange="checkWelcomeForm()"><label for="w-lang-KO" class="lang-choice-label block text-center rounded-lg border border-teal-700/50 bg-teal-900/40 text-teal-100 font-bold cursor-pointer">🇰🇷 KO</label></div>
-<div><input type="radio" name="lang" id="w-lang-JA" value="JA" class="hidden lang-radio" onchange="checkWelcomeForm()"><label for="w-lang-JA" class="lang-choice-label block text-center rounded-lg border border-teal-700/50 bg-teal-900/40 text-teal-100 font-bold cursor-pointer">🇯🇵 JA</label></div>
-<div><input type="radio" name="lang" id="w-lang-TH" value="TH" class="hidden lang-radio" onchange="checkWelcomeForm()"><label for="w-lang-TH" class="lang-choice-label block text-center rounded-lg border border-teal-700/50 bg-teal-900/40 text-teal-100 font-bold cursor-pointer">🇹🇭 TH</label></div>
-<div><input type="radio" name="lang" id="w-lang-RU" value="RU" class="hidden lang-radio" onchange="checkWelcomeForm()"><label for="w-lang-RU" class="lang-choice-label block text-center rounded-lg border border-teal-700/50 bg-teal-900/40 text-teal-100 font-bold cursor-pointer">🇷🇺 RU</label></div>
-</div>
-</div>
 <div class="mb-5 md:mb-8 relative z-10">
-<span id="welcome-step-2" class="block text-[10.5px] md:text-xs font-black text-teal-400 mb-2.5 md:mb-3.5 uppercase tracking-wider flex items-center gap-2"><span class="w-3 md:w-5 h-px bg-teal-600"></span>2. CHỌN PHÒNG:<span class="flex-1 h-px bg-teal-800/50"></span></span>
+<span id="welcome-step-2" class="block text-[10.5px] md:text-xs font-black text-teal-400 mb-2.5 md:mb-3.5 uppercase tracking-wider flex items-center gap-2"><span class="w-3 md:w-5 h-px bg-teal-600"></span>CHỌN PHÒNG:<span class="flex-1 h-px bg-teal-800/50"></span></span>
 <div class="welcome-tables-scroll bg-teal-950/30 rounded-xl md:rounded-2xl border border-teal-800/30">
 <div class="space-y-3 md:space-y-5">
-<div><span class="text-[9.5px] md:text-[11px] text-emerald-400 font-bold block mb-2 uppercase">TẦNG 2:</span><div class="grid grid-cols-3 md:grid-cols-4 gap-1.5 md:gap-2.5" id="welcome-tables-b2"></div></div>
-<div><span class="text-[9.5px] md:text-[11px] text-emerald-400 font-bold block mb-2 uppercase">TẦNG 3:</span><div class="grid grid-cols-3 md:grid-cols-4 gap-1.5 md:gap-2.5" id="welcome-tables-b3"></div></div>
-<div><span class="text-[9.5px] md:text-[11px] text-emerald-400 font-bold block mb-2 uppercase">TẦNG 4:</span><div class="grid grid-cols-3 md:grid-cols-4 gap-1.5 md:gap-2.5" id="welcome-tables-b4"></div></div>
+<div><span id="lbl-floor-2" class="text-[9.5px] md:text-[11px] text-emerald-400 font-bold block mb-2 uppercase">TẦNG 2:</span><div class="grid grid-cols-3 md:grid-cols-4 gap-1.5 md:gap-2.5" id="welcome-tables-b2"></div></div>
+<div><span id="lbl-floor-3" class="text-[9.5px] md:text-[11px] text-emerald-400 font-bold block mb-2 uppercase">TẦNG 3:</span><div class="grid grid-cols-3 md:grid-cols-4 gap-1.5 md:gap-2.5" id="welcome-tables-b3"></div></div>
+<div><span id="lbl-floor-4" class="text-[9.5px] md:text-[11px] text-emerald-400 font-bold block mb-2 uppercase">TẦNG 4:</span><div class="grid grid-cols-3 md:grid-cols-4 gap-1.5 md:gap-2.5" id="welcome-tables-b4"></div></div>
 </div>
 </div>
 </div>
@@ -545,7 +533,13 @@ window.notifyNotActivated=function(){
   window.showToast(t.toastNotActivated,'🔒');
 };
 
-const WELCOME_TRANS={VI:{title:'CHỌN PHÒNG BUNGALOW',sub:'Chọn số phòng để bắt đầu gọi món',step1:'1. CHỌN NGÔN NGỮ:',step2:'2. CHỌN PHÒNG:',btn:'BẮT ĐẦU GỌI MÓN ➔'},EN:{title:'SELECT BUNGALOW ROOM',sub:'Select room to start',step1:'1. LANGUAGE:',step2:'2. ROOM:',btn:'START ORDERING ➔'},ZH:{title:'选择房间',sub:'选择房间号',step1:'1. 语言:',step2:'2. 房间:',btn:'开始点餐 ➔'},KO:{title:'룸 선택',sub:'룸 번호 선택',step1:'1. 언어:',step2:'2. 룸:',btn:'주문 시작 ➔'},JA:{title:'ルーム選択',sub:'ルーム番号',step1:'1. 言語:',step2:'2. ルーム:',btn:'注文開始 ➔'},TH:{title:'เลือกห้อง',sub:'เลือกหมายเลข',step1:'1. ภาษา:',step2:'2. ห้อง:',btn:'เริ่มสั่ง ➔'},RU:{title:'ВЫБЕРИТЕ НОМЕР',sub:'Выберите номер',step1:'1. ЯЗЫК:',step2:'2. НОМЕР:',btn:'НАЧАТЬ ➔'}};
+const SUPPORTED_LANGS=['VI','EN','ZH','KO','JA'];
+const WELCOME_TRANS={VI:{title:'CHỌN PHÒNG BUNGALOW',sub:'Chọn số phòng để bắt đầu gọi món',step2:'CHỌN PHÒNG:',f2:'TẦNG 2:',f3:'TẦNG 3:',f4:'TẦNG 4:',btn:'BẮT ĐẦU GỌI MÓN ➔'},EN:{title:'SELECT BUNGALOW ROOM',sub:'Select room to start ordering',step2:'SELECT ROOM:',f2:'FLOOR 2:',f3:'FLOOR 3:',f4:'FLOOR 4:',btn:'START ORDERING ➔'},ZH:{title:'选择房间',sub:'请选择房间号以开始点餐',step2:'选择房间:',f2:'2楼:',f3:'3楼:',f4:'4楼:',btn:'开始点餐 ➔'},KO:{title:'방갈로 룸 선택',sub:'주문을 시작할 룸 번호를 선택하세요',step2:'룸 선택:',f2:'2층:',f3:'3층:',f4:'4층:',btn:'주문 시작 ➔'},JA:{title:'バンガロールーム選択',sub:'注文を開始するルーム番号を選択してください',step2:'ルーム選択:',f2:'2階:',f3:'3階:',f4:'4階:',btn:'注文開始 ➔'}};
+function getSharedLang(){try{const q=(new URLSearchParams(location.search).get('lang')||'').trim().toUpperCase();if(SUPPORTED_LANGS.includes(q))return q;}catch(e){}try{const s=(localStorage.getItem('dolphinGuestLang')||'').trim().toUpperCase();if(SUPPORTED_LANGS.includes(s))return s;}catch(e){}return 'VI';}
+function applyWelcomeLanguage(lang){const l=SUPPORTED_LANGS.includes(lang)?lang:'VI';const t=WELCOME_TRANS[l]||WELCOME_TRANS['VI'];document.documentElement.lang=l.toLowerCase();const wt=document.getElementById('welcome-title');if(wt)wt.innerHTML=`${t.title}<br><span class="text-[10px] md:text-sm text-gold-400 font-medium normal-case mt-1 block opacity-90">${t.sub}</span>`;const s2=document.getElementById('welcome-step-2');if(s2)s2.innerHTML=`<span class="w-3 md:w-4 h-px bg-teal-600"></span>${t.step2}<span class="flex-1 h-px bg-teal-800/50"></span>`;const f2=document.getElementById('lbl-floor-2');if(f2)f2.innerText=t.f2;const f3=document.getElementById('lbl-floor-3');if(f3)f3.innerText=t.f3;const f4=document.getElementById('lbl-floor-4');if(f4)f4.innerText=t.f4;const b=document.getElementById('btn-start-order');if(b)b.innerText=t.btn;}
+window.applyGuestLanguage=function(lang){const l=SUPPORTED_LANGS.includes((lang||'').toUpperCase())?lang.toUpperCase():'VI';state.currentLanguage=l;applyWelcomeLanguage(l);if(state.tableSelected&&state.selectedTable){sessionStorage.setItem('dolphinBunSetup',JSON.stringify({lang:l,table:state.selectedTable}));}renderAll();const cm=document.getElementById('modal-cart');if(cm&&!cm.classList.contains('hidden'))window.renderCartModalItems();};
+window.addEventListener('message',(e)=>{if(e&&e.data&&e.data.type==='DOLPHIN_SET_LANG')window.applyGuestLanguage(e.data.lang);});
+window.addEventListener('storage',(e)=>{if(e.key==='dolphinGuestLang'&&e.newValue)window.applyGuestLanguage(e.newValue);});
 
 const TR={
 VI:{changeTableBtn:'ĐỔI',tableLabel:'PHÒNG',callStaffBtn:'GỌI',historyBtn:'XEM',searchPlaceholder:'Tìm kiếm món...',allCategory:'Tất cả',notesPlaceholder:'Ghi chú gửi đầu bếp...',clearCartBtn:'XÓA',sendToKitchenBtn:'GỬI',activeOrdersTitle:'ĐƠN ĐANG CHẾ BIẾN',cartTitle:'GIỎ HÀNG',cartSummary:'{count} món',confirmOrderTitle:'XÁC NHẬN',sending:'Đang gửi...',toastOrderSuccess:'Đã gửi tới Bếp!',toastOutHours:'Ngoài giờ (09:00-17:30)!',toastSetupSuccess:'Khởi tạo phòng thành công!',toastCallStaff:'Đã gọi lúc {time}!',toastStaffComing:'Đang tới...',toastLimitFries:'Hết khoai!',toastLimitFruits:'Hết trái!',toastLimitDrinks:'Đủ 5 nước!',toastNotActivated:'Vị trí hiện tại chưa được kích hoạt. Vui lòng liên hệ nhân viên du thuyền gần nhất.',outBefore:'Chưa tới giờ (09:00).',outAfter:'Ngoài giờ (09:00-17:30).'},
@@ -587,8 +581,11 @@ const mk=(tables,prefix)=>tables.map(t=>`<div><input type="radio" name="table" i
 document.getElementById('welcome-tables-b2').innerHTML=mk(TABLES_B2,'b2');
 document.getElementById('welcome-tables-b3').innerHTML=mk(TABLES_B3,'b3');
 document.getElementById('welcome-tables-b4').innerHTML=mk(TABLES_B4,'b4');
+const sharedLang=getSharedLang();
+state.currentLanguage=sharedLang;
+applyWelcomeLanguage(sharedLang);
 const saved=sessionStorage.getItem('dolphinBunSetup');
-if(saved){const p=JSON.parse(saved);state.selectedTable=p.table;state.currentLanguage=p.lang;state.tableSelected=true;}
+if(saved){const p=JSON.parse(saved);state.selectedTable=p.table;state.currentLanguage=sharedLang;state.tableSelected=true;sessionStorage.setItem('dolphinBunSetup',JSON.stringify({lang:sharedLang,table:p.table}));}
 window.startCloudConnection();window.updateClock();window.fetchWeather();window.updateSunPosition();
 setInterval(window.updateSunPosition,60000);setInterval(window.fetchWeather,900000);setInterval(checkDelayedOrders,15000);setInterval(checkAutoArchive,30000);
 renderAll();
@@ -596,9 +593,9 @@ renderAll();
 
 window.updateWelcomeLabels=function(){[{arr:TABLES_B2,p:'b2'},{arr:TABLES_B3,p:'b3'},{arr:TABLES_B4,p:'b4'}].forEach(g=>g.arr.forEach(t=>{const l=document.querySelector(`label[for="w-t-${g.p}-${t}"]`);if(l){const a=state.tableAssignments[t];const n=a?a.customerName:null;const rt=a&&a.restaurantTable?`(${a.restaurantTable})`:'';if(n)l.innerHTML=`<span>${t}</span><span class="block text-[8px] md:text-[10px] text-gold-400 font-black truncate w-full">${n.substring(0,8)} ${rt}</span>`;else l.innerHTML=`<span>${t}</span>`;}}));};
 
-window.checkWelcomeForm=function(){const lc=document.querySelector('input[name="lang"]:checked');const tc=document.querySelector('input[name="table"]:checked');const b=document.getElementById('btn-start-order');if(lc){const t=WELCOME_TRANS[lc.value]||WELCOME_TRANS['VI'];document.getElementById('welcome-title').innerHTML=`${t.title}<br><span class="text-[10px] md:text-sm text-gold-400 font-medium normal-case mt-1 block opacity-90">${t.sub}</span>`;document.getElementById('welcome-step-1').innerHTML=`<span class="w-3 md:w-4 h-px bg-teal-600"></span>${t.step1}<span class="flex-1 h-px bg-teal-800/50"></span>`;document.getElementById('welcome-step-2').innerHTML=`<span class="w-3 md:w-4 h-px bg-teal-600"></span>${t.step2}<span class="flex-1 h-px bg-teal-800/50"></span>`;b.innerText=t.btn;}if(lc&&tc){b.disabled=false;b.classList.remove('bg-gradient-to-r','from-teal-800','to-teal-900','text-teal-500','cursor-not-allowed','border-teal-800/50');b.classList.add('bg-gradient-to-r','from-gold-400','to-gold-500','text-black');}};
+window.checkWelcomeForm=function(){const tc=document.querySelector('input[name="table"]:checked');const b=document.getElementById('btn-start-order');applyWelcomeLanguage(state.currentLanguage||getSharedLang());if(tc){b.disabled=false;b.classList.remove('bg-gradient-to-r','from-teal-800','to-teal-900','text-teal-500','cursor-not-allowed','border-teal-800/50');b.classList.add('bg-gradient-to-r','from-gold-400','to-gold-500','text-black');}};
 
-window.completeOnboarding=function(){const l=document.querySelector('input[name="lang"]:checked').value;const t=document.querySelector('input[name="table"]:checked').value;state.currentLanguage=l;state.selectedTable=t;state.tableSelected=true;sessionStorage.setItem('dolphinBunSetup',JSON.stringify({lang:l,table:t}));renderAll();window.showToast((TR[l]||TR['VI']).toastSetupSuccess,'🏝️');};
+window.completeOnboarding=function(){const l=state.currentLanguage||getSharedLang();const tc=document.querySelector('input[name="table"]:checked');if(!tc)return;const t=tc.value;state.currentLanguage=l;state.selectedTable=t;state.tableSelected=true;sessionStorage.setItem('dolphinBunSetup',JSON.stringify({lang:l,table:t}));renderAll();window.showToast((TR[l]||TR['VI']).toastSetupSuccess,'🏝️');};
 
 window.resetCustomerTable=function(){state.tableSelected=false;state.selectedTable=null;state.cart={};sessionStorage.removeItem('dolphinBunSetup');document.querySelectorAll('input[name="table"]').forEach(r=>r.checked=false);const b=document.getElementById('btn-start-order');b.disabled=true;b.classList.add('bg-gradient-to-r','from-teal-800','to-teal-900','text-teal-500','cursor-not-allowed','border-teal-800/50');b.classList.remove('bg-gradient-to-r','from-gold-400','to-gold-500','text-black');renderAll();};
 
