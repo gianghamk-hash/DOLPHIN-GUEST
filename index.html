@@ -177,44 +177,85 @@ body{background:#0b1016;color:#fff;font-family:'Nunito',sans-serif}
 </head>
 <body>
 
+<!-- ══════════════ LANGUAGE SELECTION GATE ══════════════ -->
+<div id="lang-gate" role="dialog" aria-modal="true" aria-label="Language selection">
+  <div class="lang-gate-card">
+    <img src="logo.png" alt="Dolphin Ha Long Cruise" class="lang-gate-logo">
+    <h2 class="lang-gate-title">CHỌN NGÔN NGỮ · LANGUAGE</h2>
+    <p class="lang-gate-sub">Vui lòng chọn ngôn ngữ · Please choose your language<br>请选择语言 · 언어를 선택하세요 · 言語を選択してください</p>
+    <div class="lang-gate-grid">
+      <button type="button" class="lang-gate-btn" data-lang="VI" onclick="selectGuestLanguage('VI')">
+        <span class="lang-left"><span class="lang-flag">🇻🇳</span><span>Tiếng Việt</span></span>
+        <span class="lang-code">VI</span>
+      </button>
+      <button type="button" class="lang-gate-btn" data-lang="EN" onclick="selectGuestLanguage('EN')">
+        <span class="lang-left"><span class="lang-flag">🇺🇸</span><span>English</span></span>
+        <span class="lang-code">EN</span>
+      </button>
+      <button type="button" class="lang-gate-btn" data-lang="ZH" onclick="selectGuestLanguage('ZH')">
+        <span class="lang-left"><span class="lang-flag">🇨🇳</span><span>中文</span></span>
+        <span class="lang-code">ZH</span>
+      </button>
+      <button type="button" class="lang-gate-btn" data-lang="KO" onclick="selectGuestLanguage('KO')">
+        <span class="lang-left"><span class="lang-flag">🇰🇷</span><span>한국어</span></span>
+        <span class="lang-code">KO</span>
+      </button>
+      <button type="button" class="lang-gate-btn" data-lang="JA" onclick="selectGuestLanguage('JA')">
+        <span class="lang-left"><span class="lang-flag">🇯🇵</span><span>日本語</span></span>
+        <span class="lang-code">JA</span>
+      </button>
+    </div>
+  </div>
+</div>
+
 <!-- ══════════════ LANDING PAGE ══════════════ -->
 <div id="landing">
 
   <div style="position:relative;z-index:10;width:100%;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:2rem 1rem">
     <div style="width:100%;max-width:1200px">
 
-      <div class="text-center " style="margin-bottom:clamp(1.5rem,3.5vw,2.5rem)">
+      <div id="landing-lang-bar">
+        <button type="button" class="lang-pill-btn" id="btn-landing-lang" onclick="openLanguageGate()" aria-label="Change language">
+          <span>🌐</span><span id="landing-lang-label">🇻🇳 Tiếng Việt</span><span>▾</span>
+        </button>
+      </div>
+
+      <div class="text-center " style="margin-bottom:clamp(1rem,2.5vw,1.75rem)">
         <img src="logo.png" alt="Dolphin Ha Long Cruise" class="brand-logo">
       </div>
 
+      <p class="welcome-lbl" id="landing-welcome">
+        <span class="wlc-vi" id="landing-welcome-main">CHÀO MỪNG QUÝ KHÁCH ĐẾN VỚI DOLPHIN HA LONG CRUISE</span>
+        <span class="wlc-en" id="landing-welcome-sub">Vui lòng chọn khu vực dịch vụ</span>
+      </p>
 
       <div class="  area-grid">
 
-        <button type="button" class="area-card" onclick="openApp('lounge')" aria-label="Premium Lounge">
-          <span class="area-badge">VIP</span>
+        <button type="button" class="area-card" id="card-lounge" onclick="openApp('lounge')" aria-label="Premium Lounge">
+          <span class="area-badge" id="badge-lounge">VIP</span>
           <span class="area-icon">🍸</span>
-          <h3 class="area-title-en">PREMIUM LOUNGE ACCESS</h3>
-          <p class="area-title-vi">Phòng LOUNGE</p>
+          <h3 class="area-title-en" id="title-lounge">PREMIUM LOUNGE ACCESS</h3>
+          <p class="area-title-vi" id="sub-lounge">Phòng Lounge VIP</p>
         </button>
 
-        <button type="button" class="area-card" onclick="openApp('bungalow')" aria-label="Bungalow">
+        <button type="button" class="area-card" id="card-bungalow" onclick="openApp('bungalow')" aria-label="Bungalow">
           <span class="area-icon">🌴</span>
-          <h3 class="area-title-en">BUNGALOW</h3>
-          <p class="area-title-vi">KHU VỰC CHÒI BUNGALOW</p>
+          <h3 class="area-title-en" id="title-bungalow">BUNGALOW</h3>
+          <p class="area-title-vi" id="sub-bungalow">Khu vực chòi Bungalow</p>
         </button>
 
-        <button type="button" class="area-card" onclick="openApp('restaurant')" aria-label="Restaurant">
-          <span class="area-badge">BUFFET ALACARTE</span>
+        <button type="button" class="area-card" id="card-restaurant" onclick="openApp('restaurant')" aria-label="Restaurant">
+          <span class="area-badge" id="badge-restaurant">BUFFET ALACARTE</span>
           <span class="area-icon">🍽️</span>
-          <h3 class="area-title-en">SUN VIEW RESTAURANT</h3>
-          <p class="area-title-vi">Nhà Hàng Tầng 2</p>
+          <h3 class="area-title-en" id="title-restaurant">SUN VIEW RESTAURANT</h3>
+          <p class="area-title-vi" id="sub-restaurant">Nhà Hàng Tầng 2</p>
         </button>
 
-        <button type="button" class="area-card" onclick="openApp('show')" aria-label="Infinity Show">
-          <span class="area-badge">🔒 PIN</span>
+        <button type="button" class="area-card" id="card-show" onclick="openApp('show')" aria-label="Infinity Show">
+          <span class="area-badge" id="badge-show">🔒 PIN</span>
           <span class="area-icon">🎭</span>
-          <h3 class="area-title-en">DOLPHIN INFINITY SHOW</h3>
-          <p class="area-title-vi">DOLPHIN SHOW HẢI TRÌNH TỐI</p>
+          <h3 class="area-title-en" id="title-show">DOLPHIN INFINITY SHOW</h3>
+          <p class="area-title-vi" id="sub-show">Dolphin Show Hải Trình Tối</p>
         </button>
 
       </div>
@@ -233,6 +274,9 @@ body{background:#0b1016;color:#fff;font-family:'Nunito',sans-serif}
         <path d="M5 10v10h14V10"/>
       </svg>
     </button>
+    <button type="button" id="btn-lang-float" onclick="openLanguageGate()" title="Đổi ngôn ngữ" aria-label="Đổi ngôn ngữ">
+      <span>🌐</span><span id="float-lang-code">VI</span>
+    </button>
     <button type="button" id="btn-toggle" onclick="toggleHomeBtn()" title="Ẩn nút" aria-label="Ẩn/hiện nút">
       <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M9 12l2 2 4-4"/>
@@ -248,13 +292,13 @@ body{background:#0b1016;color:#fff;font-family:'Nunito',sans-serif}
 <div id="pin-modal">
   <div class="pin-card">
     <div class="pin-icon">🔒</div>
-    <h3 class="pin-title">Infinity Show</h3>
-    <p class="pin-sub">Khu vực nội bộ —<br>Vui lòng nhập mật khẩu để tiếp tục</p>
+    <h3 class="pin-title" id="pin-title">Infinity Show</h3>
+    <p class="pin-sub" id="pin-sub">Khu vực nội bộ —<br>Vui lòng nhập mật khẩu để tiếp tục</p>
     <input type="password" id="pin-input" maxlength="4" inputmode="numeric" autocomplete="off" placeholder="••••" aria-label="Mật khẩu">
     <p id="pin-error">❌ Mật khẩu không đúng. Vui lòng thử lại!</p>
     <div class="pin-actions">
-      <button type="button" class="btn-pin-cancel" onclick="closePinModal()">Hủy</button>
-      <button type="button" class="btn-pin-ok" onclick="verifyPin()">Xác nhận</button>
+      <button type="button" class="btn-pin-cancel" id="btn-pin-cancel" onclick="closePinModal()">Hủy</button>
+      <button type="button" class="btn-pin-ok" id="btn-pin-ok" onclick="verifyPin()">Xác nhận</button>
     </div>
   </div>
 </div>
@@ -276,6 +320,191 @@ body{background:#0b1016;color:#fff;font-family:'Nunito',sans-serif}
   var currentApp = null;
   var transitionLock = false;
   var pendingShowOpen = false;
+
+  /* ============ UNIFIED LANGUAGE SYSTEM ============ */
+  var LANG_KEY = 'dolphinGuestLang';
+  var SUPPORTED_LANGS = ['VI', 'EN', 'ZH', 'KO', 'JA'];
+  var LANG_META = {
+    VI: { htmlLang: 'vi', label: '🇻🇳 Tiếng Việt', short: 'VI' },
+    EN: { htmlLang: 'en', label: '🇺🇸 English', short: 'EN' },
+    ZH: { htmlLang: 'zh', label: '🇨🇳 中文', short: '中文' },
+    KO: { htmlLang: 'ko', label: '🇰🇷 한국어', short: 'KO' },
+    JA: { htmlLang: 'ja', label: '🇯🇵 日本語', short: '日本語' }
+  };
+  var INDEX_TRANS = {
+    VI: {
+      welcomeMain: 'CHÀO MỪNG QUÝ KHÁCH ĐẾN VỚI DOLPHIN HA LONG CRUISE',
+      welcomeSub: 'Vui lòng chọn khu vực dịch vụ',
+      loungeBadge: 'VIP', loungeTitle: 'PREMIUM LOUNGE ACCESS', loungeSub: 'Phòng Lounge VIP',
+      bungalowTitle: 'BUNGALOW', bungalowSub: 'Khu vực chòi Bungalow',
+      restBadge: 'BUFFET · À LA CARTE', restTitle: 'SUN VIEW RESTAURANT', restSub: 'Nhà Hàng Tầng 2',
+      showBadge: '🔒 PIN', showTitle: 'DOLPHIN INFINITY SHOW', showSub: 'Dolphin Show Hải Trình Tối',
+      homeTitle: 'Quay lại trang chủ', toggleTitle: 'Ẩn/hiện nút', langTitle: 'Đổi ngôn ngữ',
+      loadingLabel: 'Đang mở ứng dụng Dolphin',
+      pinTitle: 'Infinity Show',
+      pinSub: 'Khu vực nội bộ —<br>Vui lòng nhập mật khẩu để tiếp tục',
+      pinError: '❌ Mật khẩu không đúng. Vui lòng thử lại!',
+      pinCancel: 'Hủy', pinOk: 'Xác nhận'
+    },
+    EN: {
+      welcomeMain: 'WELCOME TO DOLPHIN HA LONG CRUISE',
+      welcomeSub: 'Please select a service area',
+      loungeBadge: 'VIP', loungeTitle: 'PREMIUM LOUNGE ACCESS', loungeSub: 'VIP Lounge',
+      bungalowTitle: 'BUNGALOW', bungalowSub: 'Private Bungalow Area',
+      restBadge: 'BUFFET · À LA CARTE', restTitle: 'SUN VIEW RESTAURANT', restSub: 'Deck 2 Restaurant',
+      showBadge: '🔒 PIN', showTitle: 'DOLPHIN INFINITY SHOW', showSub: 'Evening Cruise Show',
+      homeTitle: 'Back to Home', toggleTitle: 'Hide/Show controls', langTitle: 'Change language',
+      loadingLabel: 'Opening Dolphin App',
+      pinTitle: 'Infinity Show',
+      pinSub: 'Staff Only —<br>Please enter password to continue',
+      pinError: '❌ Incorrect password. Please try again!',
+      pinCancel: 'Cancel', pinOk: 'Confirm'
+    },
+    ZH: {
+      welcomeMain: '欢迎来到海豚下龙湾游轮',
+      welcomeSub: '请选择您要使用的服务区域',
+      loungeBadge: '贵宾', loungeTitle: 'PREMIUM LOUNGE', loungeSub: '贵宾休息室',
+      bungalowTitle: 'BUNGALOW', bungalowSub: '私人度假小屋区',
+      restBadge: '自助 · 单点', restTitle: 'SUN VIEW 餐厅', restSub: '二楼海景餐厅',
+      showBadge: '🔒 密码', showTitle: 'DOLPHIN INFINITY SHOW', showSub: '夜游演出专区',
+      homeTitle: '返回首页', toggleTitle: '隐藏/显示按钮', langTitle: '切换语言',
+      loadingLabel: '正在打开应用',
+      pinTitle: 'Infinity Show',
+      pinSub: '内部区域 —<br>请输入密码以继续',
+      pinError: '❌ 密码不正确，请重试！',
+      pinCancel: '取消', pinOk: '确认'
+    },
+    KO: {
+      welcomeMain: '돌핀 하롱 크루즈에 오신 것을 환영합니다',
+      welcomeSub: '이용하실 서비스 구역을 선택해 주세요',
+      loungeBadge: 'VIP', loungeTitle: 'PREMIUM LOUNGE', loungeSub: 'VIP 라운지',
+      bungalowTitle: 'BUNGALOW', bungalowSub: '프라이빗 방갈로 구역',
+      restBadge: '뷔페 · 단품', restTitle: 'SUN VIEW 레스토랑', restSub: '2층 레스토랑',
+      showBadge: '🔒 PIN', showTitle: 'DOLPHIN INFINITY SHOW', showSub: '이브닝 크루즈 쇼',
+      homeTitle: '홈으로 돌아가기', toggleTitle: '버튼 숨기기/표시', langTitle: '언어 변경',
+      loadingLabel: '앱을 여는 중입니다',
+      pinTitle: 'Infinity Show',
+      pinSub: '관계자 전용 구역 —<br>계속하려면 비밀번호를 입력하세요',
+      pinError: '❌ 비밀번호가 올바르지 않습니다. 다시 시도해 주세요!',
+      pinCancel: '취소', pinOk: '확인'
+    },
+    JA: {
+      welcomeMain: 'ドルフィン・ハロン・クルーズへようこそ',
+      welcomeSub: 'ご利用になるエリアをお選びください',
+      loungeBadge: 'VIP', loungeTitle: 'PREMIUM LOUNGE', loungeSub: 'VIP ラウンジ',
+      bungalowTitle: 'BUNGALOW', bungalowSub: 'プライベートバンガローエリア',
+      restBadge: 'ビュッフェ・アラカルト', restTitle: 'SUN VIEW レストラン', restSub: '2階レストラン',
+      showBadge: '🔒 PIN', showTitle: 'DOLPHIN INFINITY SHOW', showSub: 'イブニングクルーズショー',
+      homeTitle: 'ホームへ戻る', toggleTitle: 'ボタンの表示/非表示', langTitle: '言語を変更',
+      loadingLabel: 'アプリを開いています',
+      pinTitle: 'Infinity Show',
+      pinSub: 'スタッフ専用エリア —<br>続けるにはパスワードを入力してください',
+      pinError: '❌ パスワードが正しくありません。もう一度お試しください。',
+      pinCancel: 'キャンセル', pinOk: '確認'
+    }
+  };
+
+  function normalizeLang(v){
+    var u = String(v || '').trim().toUpperCase();
+    return SUPPORTED_LANGS.indexOf(u) !== -1 ? u : '';
+  }
+
+  function getStoredLang(){
+    try {
+      var params = new URLSearchParams(location.search);
+      var q = normalizeLang(params.get('lang'));
+      if (q) return q;
+    } catch(e){}
+    try {
+      var saved = normalizeLang(localStorage.getItem(LANG_KEY));
+      if (saved) return saved;
+    } catch(e){}
+    return '';
+  }
+
+  var currentLang = getStoredLang() || 'VI';
+
+  function syncIframeLanguage(){
+    var frame = document.getElementById('app-frame');
+    if (frame && frame.contentWindow && currentApp) {
+      try {
+        frame.contentWindow.postMessage({ type: 'DOLPHIN_SET_LANG', lang: currentLang }, '*');
+      } catch(e){}
+    }
+  }
+
+  function applyIndexLanguage(lang){
+    var valid = normalizeLang(lang) || 'VI';
+    currentLang = valid;
+    var meta = LANG_META[valid] || LANG_META.VI;
+    var t = INDEX_TRANS[valid] || INDEX_TRANS.VI;
+
+    document.documentElement.lang = meta.htmlLang;
+    var el;
+    if ((el = document.getElementById('landing-lang-label'))) el.textContent = meta.label;
+    if ((el = document.getElementById('float-lang-code'))) el.textContent = meta.short;
+    if ((el = document.getElementById('landing-welcome-main'))) el.textContent = t.welcomeMain;
+    if ((el = document.getElementById('landing-welcome-sub'))) el.textContent = t.welcomeSub;
+
+    if ((el = document.getElementById('badge-lounge'))) el.textContent = t.loungeBadge;
+    if ((el = document.getElementById('title-lounge'))) el.textContent = t.loungeTitle;
+    if ((el = document.getElementById('sub-lounge'))) el.textContent = t.loungeSub;
+
+    if ((el = document.getElementById('title-bungalow'))) el.textContent = t.bungalowTitle;
+    if ((el = document.getElementById('sub-bungalow'))) el.textContent = t.bungalowSub;
+
+    if ((el = document.getElementById('badge-restaurant'))) el.textContent = t.restBadge;
+    if ((el = document.getElementById('title-restaurant'))) el.textContent = t.restTitle;
+    if ((el = document.getElementById('sub-restaurant'))) el.textContent = t.restSub;
+
+    if ((el = document.getElementById('badge-show'))) el.textContent = t.showBadge;
+    if ((el = document.getElementById('title-show'))) el.textContent = t.showTitle;
+    if ((el = document.getElementById('sub-show'))) el.textContent = t.showSub;
+
+    if ((el = document.getElementById('btn-home'))) { el.title = t.homeTitle; el.setAttribute('aria-label', t.homeTitle); }
+    if ((el = document.getElementById('btn-toggle'))) { el.title = t.toggleTitle; el.setAttribute('aria-label', t.toggleTitle); }
+    if ((el = document.getElementById('btn-lang-float'))) { el.title = t.langTitle; el.setAttribute('aria-label', t.langTitle); }
+    if ((el = document.getElementById('btn-landing-lang'))) { el.title = t.langTitle; el.setAttribute('aria-label', t.langTitle); }
+    if ((el = document.getElementById('app-loading'))) el.setAttribute('aria-label', t.loadingLabel);
+
+    if ((el = document.getElementById('pin-title'))) el.textContent = t.pinTitle;
+    if ((el = document.getElementById('pin-sub'))) el.innerHTML = t.pinSub;
+    if ((el = document.getElementById('pin-error'))) el.textContent = t.pinError;
+    if ((el = document.getElementById('btn-pin-cancel'))) el.textContent = t.pinCancel;
+    if ((el = document.getElementById('btn-pin-ok'))) el.textContent = t.pinOk;
+
+    document.querySelectorAll('.lang-gate-btn').forEach(function(btn){
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === valid);
+    });
+  }
+
+  window.openLanguageGate = function(){
+    var gate = document.getElementById('lang-gate');
+    if (gate) gate.classList.remove('hidden');
+  };
+
+  window.selectGuestLanguage = function(lang){
+    var valid = normalizeLang(lang) || 'VI';
+    try { localStorage.setItem(LANG_KEY, valid); } catch(e){}
+    applyIndexLanguage(valid);
+    var gate = document.getElementById('lang-gate');
+    if (gate) gate.classList.add('hidden');
+    syncIframeLanguage();
+  };
+
+  (function initLanguageGate(){
+    var initial = getStoredLang();
+    if (initial) {
+      try { localStorage.setItem(LANG_KEY, initial); } catch(e){}
+      applyIndexLanguage(initial);
+      var gate = document.getElementById('lang-gate');
+      if (gate) gate.classList.add('hidden');
+    } else {
+      applyIndexLanguage('VI');
+      var gate = document.getElementById('lang-gate');
+      if (gate) gate.classList.remove('hidden');
+    }
+  })();
 
   /* ============ HOME BUTTON TOGGLE ============ */
   var HOME_KEY = 'dolphinHomeBtnHidden';
@@ -379,6 +608,7 @@ body{background:#0b1016;color:#fff;font-family:'Nunito',sans-serif}
     var onLoaded = function(){
       if (done) return; done = true;
       frame.removeEventListener('load', onLoaded);
+      syncIframeLanguage();
       setTimeout(function(){
         loading.classList.add('hide');
         frame.classList.remove('hidden-frame');
@@ -386,7 +616,7 @@ body{background:#0b1016;color:#fff;font-family:'Nunito',sans-serif}
       }, 0);
     };
     frame.addEventListener('load', onLoaded);
-    frame.src = url;
+    frame.src = url + '?lang=' + encodeURIComponent(currentLang);
 
     // Fallback nếu iframe không load sau 10s
     setTimeout(function(){
